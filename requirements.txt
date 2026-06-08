@@ -1,0 +1,30 @@
+﻿# Web framework
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+jinja2>=3.1
+
+# Database
+sqlalchemy>=2.0
+
+# Environment / config
+python-dotenv>=1.0
+
+# Optional but recommended for real transcriptions
+# faster-whisper pulls in ctranslate2 and works on CPU. Comment out if you only
+# need the stub flow.
+faster-whisper>=1.0.0
+
+# LLM-backed summarisation and sentiment (lazy-loaded; the app still works
+# without API keys thanks to deterministic fallbacks).
+openai>=1.30
+transformers>=4.40
+torch>=2.1
+
+# Reports and data handling
+reportlab>=4.0
+pandas>=2.0
+
+# Tests
+pytest>=8.0
+httpx>=0.27

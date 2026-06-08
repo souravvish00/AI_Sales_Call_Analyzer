@@ -1,0 +1,33 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.env
+.eggs/
+*.egg-info/
+.pytest_cache/
+
+# Data and runtime artifacts
+data/uploads/*
+!data/uploads/.gitkeep
+data/reports/*
+!data/reports/.gitkeep
+data/transcripts/*
+!data/transcripts/.gitkeep
+data/logs/*
+!data/logs/.gitkeep
+data/app.db
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

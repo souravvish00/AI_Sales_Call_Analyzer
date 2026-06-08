@@ -1,0 +1,25 @@
+﻿{% extends "_base.html" %}
+{% block title %}Upload call - AI Sales Call Analyzer{% endblock %}
+{% block content %}
+  <h1 class="page-title">Upload a sales call</h1>
+  <p class="page-subtitle">Drag a recording onto the dropzone, or browse to select one. Audio files up to a few hundred MB work well.</p>
+
+  <div class="card">
+    <div id="dropzone" class="dropzone">
+      <p><strong>Drag &amp; drop an audio file</strong></p>
+      <p>or</p>
+      <button id="choose-btn" class="btn secondary" type="button">Choose file</button>
+      <input id="file-input" type="file" accept="audio/*,.wav,.mp3,.m4a,.mp4,.ogg,.flac,.webm" hidden />
+      <p id="file-name" class="hint"></p>
+      <p class="hint">Supported formats: wav, mp3, m4a, mp4, ogg, flac, webm</p>
+    </div>
+    <div class="row" style="margin-top:18px;">
+      <button id="upload-btn" class="btn" type="button" disabled>Upload</button>
+    </div>
+    <div id="status" style="margin-top:14px;"></div>
+    <div id="call-info" style="margin-top:14px;"></div>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/js/upload.js"></script>
+{% endblock %}

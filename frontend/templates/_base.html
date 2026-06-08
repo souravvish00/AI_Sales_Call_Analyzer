@@ -1,0 +1,27 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}AI Sales Call Analyzer{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="/">
+      <span class="logo">S</span>
+      <span>AI Sales Call Analyzer</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/" class="{% if active == 'home' %}active{% endif %}">Overview</a>
+      <a href="/upload" class="{% if active == 'upload' %}active{% endif %}">Upload</a>
+      <a href="/dashboard" class="{% if active == 'dashboard' %}active{% endif %}">Dashboard</a>
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <script src="/static/js/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

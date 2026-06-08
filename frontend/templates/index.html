@@ -1,0 +1,37 @@
+﻿{% extends "_base.html" %}
+{% block title %}AI Sales Call Analyzer{% endblock %}
+{% block content %}
+  <h1 class="page-title">Turn sales calls into actionable insight</h1>
+  <p class="page-subtitle">Upload a call, transcribe it, analyse sentiment, extract objections, and export a PDF report.</p>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <ol>
+      <li>Upload an audio recording (wav, mp3, m4a, ogg, flac, webm).</li>
+      <li>Run the analysis pipeline to transcribe, summarise, and detect sentiment.</li>
+      <li>Export a branded PDF report ready to share with the team.</li>
+    </ol>
+    <div class="row">
+      <a class="btn" href="/upload">Upload a call</a>
+      <a class="btn secondary" href="/dashboard">View dashboard</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>API at a glance</h2>
+    <p class="muted">All endpoints are mounted under <code>/api</code> (with the file endpoints under their own prefixes).</p>
+    <table class="table">
+      <thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>POST</td><td><code>/upload/</code></td><td>Upload an audio file (multipart <code>file</code>).</td></tr>
+        <tr><td>POST</td><td><code>/analyze/{call_id}</code></td><td>Run the full pipeline (transcribe + summarise + analyse).</td></tr>
+        <tr><td>GET</td><td><code>/analyze/{call_id}</code></td><td>Fetch the latest analysis for a call.</td></tr>
+        <tr><td>GET</td><td><code>/transcript/{call_id}</code></td><td>Read the transcript for a call.</td></tr>
+        <tr><td>POST</td><td><code>/reports/{call_id}</code></td><td>Generate (or regenerate) the PDF report.</td></tr>
+        <tr><td>GET</td><td><code>/reports/{call_id}/download</code></td><td>Download the latest report.</td></tr>
+        <tr><td>GET</td><td><code>/api/calls</code></td><td>List every call stored locally.</td></tr>
+        <tr><td>GET</td><td><code>/api/health</code></td><td>Health check and runtime info.</td></tr>
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

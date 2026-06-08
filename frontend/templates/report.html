@@ -1,0 +1,50 @@
+﻿{% extends "_base.html" %}
+{% block title %}Call report - AI Sales Call Analyzer{% endblock %}
+{% block content %}
+  <div class="row" style="justify-content: space-between;">
+    <div>
+      <h1 class="page-title">Call report</h1>
+      <p class="page-subtitle">Call <code>{{ call_id }}</code> <span id="status-pill" class="pill uploaded">loading</span></p>
+    </div>
+    <div class="row">
+      <a class="btn secondary" href="/dashboard">Back to dashboard</a>
+      <button id="analyse-btn" class="btn" type="button">Run analysis</button>
+      <button id="report-btn" class="btn secondary" type="button">Generate PDF</button>
+      <a id="download-link" class="btn" style="display:none;" href="#">Download report</a>
+    </div>
+  </div>
+
+  <div id="status"></div>
+
+  <div class="card">
+    <h2>At a glance</h2>
+    <div class="metrics">
+      <div class="metric"><div class="value" id="sentiment-label">&mdash;</div><div class="label">Sentiment</div></div>
+      <div class="metric"><div class="value" id="sentiment-score">&mdash;</div><div class="label">Sentiment score</div></div>
+      <div class="metric"><div class="value" id="interest">&mdash;</div><div class="label">Interest level</div></div>
+      <div class="metric"><div class="value" id="next-action">&mdash;</div><div class="label">Next action</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Summary</h2>
+    <p id="summary" class="muted">Run the analysis to see a summary here.</p>
+  </div>
+
+  <div class="report-grid">
+    <div class="card report-section">
+      <h3>Objections</h3>
+      <p id="objections">Not yet analysed.</p>
+      <h3 style="margin-top:18px;">Keywords</h3>
+      <p id="keywords">Not yet analysed.</p>
+    </div>
+    <div class="card report-section">
+      <h3>Transcript</h3>
+      <div id="transcript" class="transcript-box">No transcript available yet.</div>
+    </div>
+  </div>
+  <script>document.body.dataset.callId = "{{ call_id }}";</script>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/js/report.js"></script>
+{% endblock %}

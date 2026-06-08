@@ -1,0 +1,36 @@
+﻿{% extends "_base.html" %}
+{% block title %}Dashboard - AI Sales Call Analyzer{% endblock %}
+{% block content %}
+  <div class="row" style="justify-content: space-between;">
+    <div>
+      <h1 class="page-title">Calls dashboard</h1>
+      <p class="page-subtitle">Every call you've uploaded, with quick access to run analysis and export reports.</p>
+    </div>
+    <div class="row">
+      <button id="refresh-btn" class="btn secondary" type="button">Refresh</button>
+      <a class="btn" href="/upload">Upload new</a>
+    </div>
+  </div>
+
+  <div id="status"></div>
+
+  <div class="card">
+    <table class="table" id="calls-table">
+      <thead>
+        <tr>
+          <th>Call ID</th>
+          <th>File</th>
+          <th>Status</th>
+          <th>Duration</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="5" class="muted">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script src="/static/js/dashboard.js"></script>
+{% endblock %}
